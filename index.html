@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id" data-tier="3" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Gudang</title>
+  <meta name="description" content="Simulasi gudang isometrik. Truk masuk lewat Gerbang, dicek satpam, mundur ke Dok bongkar, dibongkar forklift, lalu keluar lagi. Kamera bisa digeser, di-zoom, dan diputar.">
+  <meta name="theme-color" content="#f6efe2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245f5a'/%3E%3Cpath d='M6 14 16 7l10 7v11H6z' fill='%23f6efe2'/%3E%3Crect x='11' y='17' width='10' height='8' fill='%23b8452d'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/webcraft-3d-gudang/assets/index-DTLkBTNl.js"></script>
+  <link rel="stylesheet" crossorigin href="/webcraft-3d-gudang/assets/index-3Z1WdSb7.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__row">
+      <h1 class="mark">Demo Gudang</h1>
+      <button class="mode" type="button" id="mode" role="switch" aria-checked="false" aria-label="Malam">
+        <span class="mode__opt" data-v="day">Siang</span>
+        <span class="mode__opt" data-v="night">Malam</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="isi">
+    <img id="poster" alt="" width="1600" height="1000" hidden>
+    <canvas id="gl" aria-label="Simulasi gudang. Geser untuk menggeser kamera, roda untuk zoom, klik kanan untuk memutar." role="img"></canvas>
+    <div id="grip" data-drag></div>
+    <div id="hots" aria-label="Titik info di gudang">
+      <button class="hot" type="button" data-hot="gerbang" data-at="1.6,1.9,-34"><i></i><span class="hot__tip"><b>Gerbang</b>Palang naik untuk truk yang masuk.</span></button>
+      <button class="hot" type="button" data-hot="pos" data-at="6.8,3.8,-31"><i></i><span class="hot__tip"><b>Pos jaga</b>Satpam memeriksa surat jalan di sini.</span></button>
+      <button class="hot" type="button" data-hot="parkiran" data-at="-14,2.5,-12"><i></i><span class="hot__tip"><b>Parkiran</b>Truk dan mobil menunggu giliran.</span></button>
+      <button class="hot" type="button" data-hot="dok" data-at="-8,4.9,20"><i></i><span class="hot__tip"><b>Dok bongkar</b>Pintu ketiga. Truk mundur sampai menempel.</span></button>
+      <button class="hot" type="button" data-hot="forklift" data-at="fork"><i></i><span class="hot__tip"><b>Forklift</b>Membawa satu palet tiap perjalanan.</span></button>
+      <button class="hot" type="button" data-hot="rak" data-at="-23,6.2,23.5"><i></i><span class="hot__tip"><b>Rak</b>Palet naik ke rak tengah.</span></button>
+    </div>
+    <div class="tag" id="tag" aria-hidden="true">Cek surat jalan</div>
+
+    <section class="panel" id="panel" aria-label="Kontrol simulasi">
+      <div class="now">
+        <p class="eyebrow" id="stepLabel">01 Gerbang</p>
+        <p class="caption" id="caption" aria-live="polite">Tekan Putar untuk mulai</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-step="0"><i>1</i><span>Gerbang</span></button></li>
+        <li><button type="button" data-step="1"><i>2</i><span>Pos jaga</span></button></li>
+        <li><button type="button" data-step="2"><i>3</i><span>Parkiran</span></button></li>
+        <li><button type="button" data-step="3"><i>4</i><span>Dok bongkar</span></button></li>
+        <li><button type="button" data-step="4"><i>5</i><span>Bongkar</span></button></li>
+        <li><button type="button" data-step="5"><i>6</i><span>Keluar</span></button></li>
+      </ol>
+      <div class="ctrl">
+        <button class="btn" type="button" id="play" aria-pressed="false">Putar</button>
+        <button class="btn2" type="button" id="again">Ulangi</button>
+        <div class="seg" role="group" aria-label="Kecepatan">
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="2" aria-pressed="false">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false">4×</button>
+        </div>
+        <button class="btn2" type="button" id="follow" aria-pressed="true">Ikuti truk</button>
+        <button class="btn2" type="button" id="reset">Reset kamera</button>
+      </div>
+      <p class="help" id="help">Geser: pindah kamera. Roda: zoom. Klik kanan atau Shift: putar. Spasi: putar/jeda.</p>
+    </section>
+  </main>
+</body>
+</html>
